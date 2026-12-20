@@ -258,6 +258,8 @@ label .opt { font-weight: 400; color: var(--text-muted); }
 input, textarea { font: 400 1rem/1.5 var(--font-body); color: var(--text); background: var(--color-cream-light); border: var(--border); border-radius: var(--radius-sm); padding: .75rem 1rem; min-height: 44px;
   transition: border-color var(--dur-fast) var(--ease-glide), box-shadow var(--dur-fast) var(--ease-glide); }
 input:focus, textarea:focus { outline: none; border-color: var(--color-river); box-shadow: 0 0 0 3px var(--color-mist); }
+input[aria-invalid="true"], textarea[aria-invalid="true"] { border-color: var(--color-error); }
+form .btn:disabled { opacity: .6; cursor: progress; transform: none; box-shadow: none; }
 textarea { min-height: 150px; resize: vertical; }
 .hp { position: absolute; left: -9999px; }
 .help { font-size: .875rem; color: var(--text-muted); }
@@ -529,9 +531,11 @@ form .btn { justify-self: start; }
           <li><span>Based in</span><span>Baltimore area &middot; Eastern Time</span></li>
         </ul>
       </div>
-      <!-- Form: works out of the box by opening the visitor's email app.
-           To receive submissions directly, create a free form at formspree.io and put its ID in data-formspree below (e.g. "xyzabcd"). -->
-      <form id="contact-form" class="rv" data-email="bryan.lee.tech@outlook.com" data-formspree="" novalidate>
+      <!-- Form: submissions go to Formspree (form xzegjbrp) and on to your inbox.
+           With JavaScript on, it sends in the background and shows the result here.
+           With JavaScript off, the browser posts to Formspree and shows its thank-you page. -->
+      <form id="contact-form" class="rv" action="https://formspree.io/f/xzegjbrp" method="POST" data-email="bryan.lee.tech@outlook.com" novalidate>
+        <input type="hidden" name="_subject" value="New HyzerFlow inquiry">
         <div class="row">
           <label>Name<input name="name" required autocomplete="name"></label>
           <label>Email<input name="email" type="email" required autocomplete="email"></label>
@@ -590,27 +594,42 @@ navLinks.forEach(a => { const s = document.querySelector(a.getAttribute('href'))
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold: .12});
 document.querySelectorAll('.rv').forEach(el => io.observe(el));
 
-// contact form: Formspree if configured, otherwise open the visitor's email app
+// contact form: send to Formspree in the background and report the result
 const form = document.getElementById('contact-form');
 const status = form.querySelector('.status');
+const submitBtn = form.querySelector('button[type="submit"]');
+const fallback = ' Please email ' + form.dataset.email + ' directly.';
 const say = (msg, kind) => { status.textContent = msg; status.className = 'status ' + (kind || ''); };
+const fieldLabels = {name: 'Name', email: 'Email', company: 'Company', message: 'Scope of work'};
 form.addEventListener('submit', async (ev) => {
   ev.preventDefault();
-  if (!form.checkValidity()) { say('Please fill in your name, a valid email and the scope of work.', 'err'); form.reportValidity(); return; }
-  const d = new FormData(form);
-  if (d.get('_gotcha')) return;
-  const id = form.dataset.formspree.trim();
-  if (id) {
-    say('Sending...');
-    try {
-      const r = await fetch('https://formspree.io/f/' + encodeURIComponent(id), {method: 'POST', body: d, headers: {Accept: 'application/json'}});
-      if (!r.ok) throw new Error();
-      form.reset(); say('Thanks! Your message was sent. Expect a reply soon.', 'ok');
-    } catch { say('Something went wrong. Please email ' + form.dataset.email + ' directly.', 'err'); }
-  } else {
-    const body = `Name: ${d.get('name')}\nEmail: ${d.get('email')}\nCompany: ${d.get('company') || '-'}\n\n${d.get('message')}`;
-    location.href = `mailto:${form.dataset.email}?subject=${encodeURIComponent('Project inquiry from ' + d.get('name'))}&body=${encodeURIComponent(body)}`;
-    say('Opening your email app...', 'ok');
+  form.querySelectorAll('[aria-invalid]').forEach(el => el.removeAttribute('aria-invalid'));
+  if (!form.checkValidity()) {
+    form.querySelectorAll(':invalid').forEach(el => el.setAttribute('aria-invalid', 'true'));
+    say('Please fill in your name, a valid email and the scope of work.', 'err');
+    form.reportValidity();
+    return;
+  }
+  const data = new FormData(form);
+  if (data.get('_gotcha')) return; // likely a bot
+  submitBtn.disabled = true;
+  say('Sending...');
+  try {
+    const r = await fetch(form.action, {method: 'POST', body: data, headers: {Accept: 'application/json'}});
+    if (r.ok) {
+      form.reset();
+      say('Thanks! Your message was sent. Expect a reply soon.', 'ok');
+    } else {
+      const body = await r.json().catch(() => ({}));
+      const errs = Array.isArray(body.errors) ? body.errors : [];
+      errs.forEach(e => { const el = e.field && form.elements[e.field]; if (el) el.setAttribute('aria-invalid', 'true'); });
+      const msg = errs.map(e => (e.field && fieldLabels[e.field] ? fieldLabels[e.field] + ': ' : '') + e.message).join(' ');
+      say((msg || 'Your message could not be sent.') + (msg ? '' : fallback), 'err');
+    }
+  } catch {
+    say('Your message could not be sent.' + fallback, 'err');
+  } finally {
+    submitBtn.disabled = false;
   }
 });
 </script>

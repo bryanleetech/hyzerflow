@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HyzerFlow Digital Consulting | Fractional Marketing Cloud &amp; Marketing Operations</title>
+<meta name="description" content="HyzerFlow Digital Consulting: fractional Salesforce Marketing Cloud development, email production, campaign operations and Agile delivery for marketing teams.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%231F4A2C'/%3E%3Ccircle cx='16' cy='16' r='8.5' fill='none' stroke='%23F6F0E1' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- STYLE: the guide's Fraunces URL plus the italic style, for the one italic word in the hero headline (guide §3 allows this) -->
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,400..700,50..100,0;1,9..144,400..700,50..100,0&family=Figtree:ital,wght@0,400..700;1,400&display=swap" rel="stylesheet">
+<style>
+/* ===== Design tokens (style guide §4) ===== */
+:root {
+  --color-cream: #F6F0E1;
+  --color-forest: #1F4A2C;
+  --color-river: #22678A;
+  --color-ink: #1C2620;
+  --color-pine: #2F6B40;
+  --color-deep-river: #174A63;
+  --color-bark: #5A5446;
+  --color-moss: #7A9A6A;      /* decorative only */
+  --color-cream-light: #FBF8F0;
+  --color-sand: #EBE1CA;
+  --color-mist: #DCEAF0;
+  --color-fern: #E1EBDA;
+  --color-line: #D6CCB4;
+  --color-sun: #C8932E;       /* one per page, max: used on the "Most popular" badge dot */
+  --color-error: #9A3B2E;
+
+  --bg: var(--color-cream);
+  --surface: var(--color-cream-light);
+  --text: var(--color-ink);
+  --text-muted: var(--color-bark);
+  --heading: var(--color-forest);
+  --link: var(--color-river);
+  --link-hover: var(--color-deep-river);
+  --primary: var(--color-forest);
+  --primary-hover: var(--color-pine);
+  --focus-ring: var(--color-river);
+
+  --font-display: "Fraunces", "Iowan Old Style", Georgia, serif;
+  --font-body: "Figtree", "Segoe UI", system-ui, -apple-system, sans-serif;
+
+  --space-1: .25rem; --space-2: .5rem; --space-3: .75rem; --space-4: 1rem; --space-5: 1.5rem;
+  --space-6: 2rem; --space-7: 3rem; --space-8: 4rem; --space-9: 6rem; --space-10: 8rem;
+
+  --radius-sm: 6px; --radius-md: 12px; --radius-lg: 20px; --radius-pill: 999px;
+  --border: 1px solid var(--color-line);
+
+  --shadow-sm: 0 1px 2px rgba(31, 74, 44, 0.06);
+  --shadow-md: 0 6px 20px -6px rgba(31, 74, 44, 0.14);
+  --shadow-lg: 0 18px 40px -12px rgba(23, 74, 99, 0.18);
+
+  --ease-glide: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --dur-fast: 150ms; --dur-base: 250ms; --dur-slow: 450ms;
+
+  --container: 1180px; --container-narrow: 720px; --measure: 68ch;
+}
+@media (prefers-reduced-motion: reduce) {
+  :root { --dur-fast: 0ms; --dur-base: 0ms; --dur-slow: 0ms; }
+}
+
+/* ===== Base ===== */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { background: var(--bg); color: var(--text); scroll-behavior: smooth; scroll-padding-top: 80px; }
+body { font-family: var(--font-body); font-size: 1.0625rem; line-height: 1.7; -webkit-font-smoothing: antialiased; }
+h1, h2, h3 {
+  font-family: var(--font-display);
+  font-variation-settings: "SOFT" 100, "WONK" 0;
+  font-optical-sizing: auto;
+  color: var(--heading);
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+h2 { font-size: clamp(1.75rem, 2vw + 1rem, 2.5rem); font-weight: 600; line-height: 1.15; }
+h3 { color: var(--color-pine); font-size: 1.5rem; font-weight: 550; line-height: 1.25; }
+p { max-width: var(--measure); text-wrap: pretty; }
+a {
+  color: var(--link);
+  text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em;
+  transition: color var(--dur-fast) var(--ease-glide);
+}
+a:hover { color: var(--link-hover); text-decoration-thickness: 2px; }
+:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 3px; border-radius: var(--radius-sm); }
+::selection { background: var(--color-mist); color: var(--color-deep-river); }
+svg { display: block; }
+ul { list-style: none; }
+
+.wrap { max-width: var(--container); margin: 0 auto; padding: 0 var(--space-5); }
+@media (max-width: 767px) { .wrap { padding: 0 var(--space-4); } }
+.skip { position: absolute; left: -999px; }
+.skip:focus { left: var(--space-3); top: var(--space-3); background: var(--surface); padding: var(--space-2) var(--space-3); z-index: 99; }
+
+/* STYLE: temporary "fill this in" marker. Closest tokens: mist fill + dashed river outline (callout/selected colors). Remove the class once the text is real. */
+.ph { background: var(--color-mist); outline: 1px dashed var(--color-river); border-radius: var(--radius-sm); padding: 0 var(--space-1); color: var(--color-deep-river); }
+
+.eyebrow {
+  display: block; font-family: var(--font-body); font-size: .875rem; font-weight: 600;
+  text-transform: uppercase; letter-spacing: .12em; line-height: 1.4; color: var(--color-river);
+  margin-bottom: var(--space-3);
+}
+
+/* ===== Buttons ===== */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2);
+  min-height: 44px; padding: .875rem 1.5rem; border-radius: var(--radius-pill);
+  font: 600 1rem/1 var(--font-body); text-decoration: none; cursor: pointer; border: 0;
+  transition: background var(--dur-base) var(--ease-glide), color var(--dur-base) var(--ease-glide),
+              transform var(--dur-base) var(--ease-glide), box-shadow var(--dur-base) var(--ease-glide);
+}
+.btn-primary { background: var(--primary); color: var(--color-cream); }
+.btn-primary:hover { background: var(--primary-hover); color: var(--color-cream); transform: translateY(-1px); box-shadow: var(--shadow-md); }
+.btn-secondary { background: transparent; color: var(--color-river); box-shadow: inset 0 0 0 1.5px var(--color-river); }
+.btn-secondary:hover { background: var(--color-mist); color: var(--color-deep-river); }
+.btn .arr { transition: transform var(--dur-base) var(--ease-glide); }
+.btn:hover .arr, .text-link:hover .arr { transform: translateX(3px); }
+.text-link { color: var(--color-forest); font-weight: 600; text-decoration: none; }
+.text-link:hover { color: var(--color-forest); text-decoration: underline; text-decoration-color: var(--color-river); }
+.text-link .arr { display: inline-block; transition: transform var(--dur-base) var(--ease-glide); }
+
+/* ===== Navigation ===== */
+.nav { position: sticky; top: 0; z-index: 50; background: var(--bg); border-bottom: 1px solid transparent;
+  transition: background var(--dur-base) var(--ease-glide), border-color var(--dur-base) var(--ease-glide); }
+.nav.scrolled { background: rgba(246, 240, 225, 0.9); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border-bottom: var(--border); }
+.nav .wrap { display: flex; align-items: center; justify-content: space-between; gap: var(--space-5); height: 72px; }
+@media (max-width: 767px) { .nav .wrap { height: 64px; } }
+.brand { display: flex; align-items: center; gap: var(--space-3); text-decoration: none; color: var(--color-forest); }
+.brand:hover { color: var(--color-forest); }
+.brand-name { font-family: var(--font-display); font-variation-settings: "SOFT" 100, "WONK" 0; font-size: 1.375rem; font-weight: 650; letter-spacing: -0.01em; line-height: 1; }
+.brand-sub { display: block; font-family: var(--font-body); font-size: .75rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--text-muted); margin-top: 3px; }
+.links { display: flex; gap: var(--space-5); }
+.links a { color: var(--text); font-weight: 500; font-size: 1rem; text-decoration: none; padding-bottom: 6px; border-bottom: 2px solid transparent; }
+.links a:hover { color: var(--color-river); }
+.links a.active { border-bottom-color: var(--color-river); }
+@media (max-width: 1023px) { .links { display: none; } }
+
+/* ===== Sections & dividers ===== */
+section { padding: var(--space-9) 0; position: relative; }
+@media (max-width: 767px) { section { padding: var(--space-8) 0; } }
+.bg-cream { background: var(--color-cream); }
+.bg-sand { background: var(--color-sand); }
+.bg-forest { background: var(--color-forest); color: var(--color-cream); }
+.head { max-width: var(--container-narrow); margin-bottom: var(--space-7); }
+.head p { color: var(--text-muted); font-size: 1.25rem; line-height: 1.6; margin-top: var(--space-4); }
+/* River divider: soft wave in the NEXT section's color, sitting on the previous section's color */
+.wave { display: block; width: 100%; height: 48px; }
+
+/* ===== Hero ===== */
+.hero { padding: var(--space-9) 0 var(--space-9); }
+.hero .wrap { display: grid; grid-template-columns: 7fr 5fr; gap: var(--space-7); align-items: center; }
+.hero h1 { font-size: clamp(2.75rem, 5vw + 1rem, 4.5rem); font-weight: 650; line-height: 1.05; letter-spacing: -0.02em; margin-bottom: var(--space-5); }
+.hero h1 em { font-style: italic; color: var(--color-pine); }
+.lead { font-size: 1.25rem; line-height: 1.6; color: var(--text); }
+.cta { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-6); }
+.flight { position: relative; }
+.flight svg.line { width: 100%; height: auto; overflow: visible; }
+.fl-path { stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 1.2s var(--ease-glide) .2s forwards; }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+@media (prefers-reduced-motion: reduce) { .fl-path { animation: none; stroke-dashoffset: 0; } }
+.fl-label { font: 600 .875rem var(--font-body); letter-spacing: .12em; text-transform: uppercase; fill: var(--color-bark); }
+.price-card { background: var(--surface); border: var(--border); border-radius: var(--radius-md); box-shadow: var(--shadow-sm);
+  padding: var(--space-5) var(--space-6); margin-top: var(--space-5); display: flex; justify-content: space-between; align-items: flex-end; gap: var(--space-5); }
+.price-card .k { font-size: .875rem; color: var(--text-muted); }
+.price-card .v { font-family: var(--font-display); font-variation-settings: "SOFT" 100, "WONK" 0; font-size: 2rem; font-weight: 600; color: var(--heading); line-height: 1.15; }
+.price-card .v small { font-family: var(--font-body); font-size: 1rem; font-weight: 400; color: var(--text-muted); }
+.price-card ul { font-size: .875rem; color: var(--text-muted); text-align: right; line-height: 1.6; }
+@media (max-width: 1023px) { .hero .wrap { grid-template-columns: 1fr; } .flight { max-width: 560px; } }
+
+/* ===== Credentials strip ===== */
+.strip { background: var(--surface); border-block: var(--border); }
+.strip .wrap { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-6); padding-block: var(--space-7); }
+.strip .who { font-family: var(--font-display); font-variation-settings: "SOFT" 100, "WONK" 0; font-size: 1.5rem; font-weight: 600; color: var(--heading); line-height: 1.25; }
+.strip .meta { font-size: .875rem; color: var(--text-muted); margin-top: var(--space-1); }
+.strip ul { display: grid; gap: var(--space-2); }
+.dot-list li { display: flex; gap: var(--space-3); align-items: baseline; }
+.dot-list li::before { content: ""; flex: none; width: 10px; height: 10px; border-radius: 50%; border: 1.5px solid var(--color-moss); box-shadow: inset 0 0 0 2px var(--surface), inset 0 0 0 5px var(--color-moss); transform: translateY(1px); }
+@media (max-width: 767px) { .strip .wrap { grid-template-columns: 1fr; } }
+
+/* ===== Cards ===== */
+.grid { display: grid; gap: var(--space-5); }
+.g3 { grid-template-columns: repeat(3, 1fr); }
+@media (max-width: 1023px) { .g3 { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 767px) { .g3 { grid-template-columns: 1fr; } }
+.card { background: var(--surface); border: var(--border); border-radius: var(--radius-md); padding: var(--space-6); box-shadow: var(--shadow-sm);
+  transition: box-shadow var(--dur-base) var(--ease-glide), border-color var(--dur-base) var(--ease-glide), transform var(--dur-base) var(--ease-glide); }
+.card:hover { box-shadow: var(--shadow-md); border-color: var(--color-moss); transform: translateY(-2px); }
+.card .ico { width: 28px; height: 28px; color: var(--color-river); margin-bottom: var(--space-4); }
+.card h3 { margin-bottom: var(--space-3); }
+.card p { color: var(--text); }
+
+/* ===== Engagements ===== */
+.tier { display: flex; flex-direction: column; position: relative; border-top: 3px solid var(--color-river); }
+.tier.featured { border-top-color: var(--color-forest); box-shadow: var(--shadow-md); }
+.tier > p { color: var(--text-muted); }
+.badge { position: absolute; top: -14px; left: var(--space-6); display: inline-flex; align-items: center; gap: var(--space-2);
+  background: var(--color-forest); color: var(--color-cream); font-size: .875rem; font-weight: 600; padding: var(--space-1) var(--space-3); border-radius: var(--radius-pill); }
+.badge::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--color-sun); }
+.amt { font-family: var(--font-display); font-variation-settings: "SOFT" 100, "WONK" 0; font-size: 2.5rem; font-weight: 600; color: var(--heading); line-height: 1.1; margin-top: var(--space-5); }
+.amt small { font-family: var(--font-body); font-size: 1rem; font-weight: 400; color: var(--text-muted); }
+.sub { font-size: .875rem; color: var(--text-muted); padding: var(--space-2) 0 var(--space-5); border-bottom: var(--border); margin-bottom: var(--space-5); }
+.tier ul { display: grid; gap: var(--space-3); }
+.tier li { display: flex; gap: var(--space-3); }
+.tier li svg { flex: none; width: 20px; height: 20px; color: var(--color-pine); margin-top: 4px; }
+.note { margin: var(--space-7) auto 0; text-align: center; color: var(--text-muted); }
+
+/* ===== Results ===== */
+.stats { display: grid; grid-template-columns: repeat(4, 1fr); border-top: var(--border); }
+.stat { padding: var(--space-6) var(--space-5) 0 0; }
+.stat + .stat { border-left: var(--border); padding-left: var(--space-5); }
+.stat b { display: block; font-family: var(--font-display); font-variation-settings: "SOFT" 100, "WONK" 0; font-size: clamp(2.25rem, 3vw + 1rem, 3.25rem); font-weight: 600; color: var(--heading); line-height: 1.1; }
+.stat > span { display: block; margin-top: var(--space-3); color: var(--text-muted); font-size: .875rem; line-height: 1.5; }
+@media (max-width: 1023px) { .stats { grid-template-columns: 1fr 1fr; row-gap: var(--space-6); } .stat:nth-child(3) { border-left: 0; padding-left: 0; } }
+
+/* ===== Testimonials (the one forest band) ===== */
+.bg-forest h2 { color: var(--color-cream); }
+.bg-forest .eyebrow { color: var(--color-mist); }
+.quote { display: flex; flex-direction: column; justify-content: space-between; gap: var(--space-5); color: var(--text); }
+.quote:hover { border-color: var(--color-line); }
+.quote blockquote { font-family: var(--font-display); font-variation-settings: "SOFT" 100, "WONK" 0; font-size: 1.1875rem; line-height: 1.5; color: var(--text); }
+.quote figcaption { font-size: .875rem; color: var(--text-muted); }
+.quote figcaption b { display: block; font-size: 1rem; color: var(--text); font-weight: 600; }
+
+/* ===== FAQ ===== */
+.faq { max-width: var(--container-narrow); border-top: var(--border); }
+details { border-bottom: var(--border); }
+summary { list-style: none; cursor: pointer; padding: var(--space-5) 0; display: flex; justify-content: space-between; align-items: center; gap: var(--space-5);
+  font-family: var(--font-display); font-variation-settings: "SOFT" 100, "WONK" 0; font-size: 1.25rem; font-weight: 550; color: var(--heading); min-height: 44px; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: "+"; font-family: var(--font-body); font-size: 1.5rem; font-weight: 400; color: var(--color-river); transition: transform var(--dur-base) var(--ease-glide); }
+details[open] summary::after { transform: rotate(45deg); }
+details p { padding-bottom: var(--space-5); }
+
+/* ===== Contact ===== */
+.contact { display: grid; grid-template-columns: 5fr 7fr; gap: var(--space-7); align-items: start; }
+.callout { background: var(--color-mist); border-left: 3px solid var(--color-river); border-radius: var(--radius-sm); padding: var(--space-6); color: var(--color-deep-river); }
+.callout h3 { color: var(--color-deep-river); margin-bottom: var(--space-3); }
+.callout ul { margin-top: var(--space-5); display: grid; gap: var(--space-3); }
+.callout li { display: flex; justify-content: space-between; gap: var(--space-3); flex-wrap: wrap; border-top: 1px solid var(--color-line); padding-top: var(--space-3); }
+.callout a { color: var(--color-deep-river); }
+form { display: grid; gap: var(--space-5); background: var(--surface); border: var(--border); border-radius: var(--radius-md); padding: var(--space-6); box-shadow: var(--shadow-sm); }
+.row { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-5); }
+label { display: grid; gap: var(--space-2); font-size: .9rem; font-weight: 600; color: var(--text); }
+label .opt { font-weight: 400; color: var(--text-muted); }
+input, textarea { font: 400 1rem/1.5 var(--font-body); color: var(--text); background: var(--color-cream-light); border: var(--border); border-radius: var(--radius-sm); padding: .75rem 1rem; min-height: 44px;
+  transition: border-color var(--dur-fast) var(--ease-glide), box-shadow var(--dur-fast) var(--ease-glide); }
+input:focus, textarea:focus { outline: none; border-color: var(--color-river); box-shadow: 0 0 0 3px var(--color-mist); }
+textarea { min-height: 150px; resize: vertical; }
+.hp { position: absolute; left: -9999px; }
+.help { font-size: .875rem; color: var(--text-muted); }
+.status:empty { display: none; }
+.status { font-size: .9rem; border-radius: var(--radius-sm); padding: var(--space-3) var(--space-4); }
+.status.ok { background: var(--color-fern); color: var(--color-pine); }
+.status.err { color: var(--color-error); padding: 0; }
+form .btn { justify-self: start; }
+@media (max-width: 1023px) { .contact { grid-template-columns: 1fr; } }
+@media (max-width: 767px) { .row { grid-template-columns: 1fr; } }
+
+/* ===== Final CTA with tree line ===== */
+.final { padding-bottom: 0; text-align: left; }
+.final .wrap { padding-bottom: var(--space-8); }
+.final p { color: var(--text-muted); font-size: 1.25rem; margin: var(--space-4) 0 var(--space-6); }
+.treeline { display: block; width: 100%; height: 90px; color: var(--color-forest); opacity: .1; }
+
+/* ===== Footer ===== */
+.foot { background: var(--color-deep-river); color: var(--color-cream); padding: var(--space-7) 0; font-size: .875rem; }
+.foot .wrap { display: flex; justify-content: space-between; align-items: center; gap: var(--space-5); flex-wrap: wrap; }
+.foot nav { display: flex; gap: var(--space-5); }
+.foot a { color: var(--color-mist); }
+.foot a:hover { color: var(--color-cream); }
+.foot .brand-name { color: var(--color-cream); font-size: 1.25rem; }
+
+/* ===== Reveal on scroll ===== */
+.rv { opacity: 0; transform: translateY(12px); transition: opacity var(--dur-slow) var(--ease-glide), transform var(--dur-slow) var(--ease-glide); }
+.rv.in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .rv { opacity: 1; transform: none; } }
+</style>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- Icons: outline, 1.5px stroke, rounded caps and joins -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-flow" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="6" r="2.2"/><circle cx="19" cy="6" r="2.2"/><circle cx="12" cy="18" r="2.2"/><path d="M7 7.5l3.5 8.5M17 7.5L13.5 16M7.2 6h9.6"/></g></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24"><path d="M8.5 7L3.5 12l5 5M15.5 7l5 5-5 5M13.5 4.5l-3 15" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-qa" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3.5" width="16" height="17" rx="2.5"/><path d="M8 9.5l2 2 4-4M8 15.5h8"/></g></symbol>
+  <symbol id="i-db" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="6" rx="7" ry="2.8"/><path d="M5 6v12c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8V6M5 12c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8"/></g></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7.5 3v5.5c0 4.6-3.2 8.2-7.5 9.5-4.3-1.3-7.5-4.9-7.5-9.5V6L12 3zM8.8 12l2.2 2.2 4.2-4.2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-move" viewBox="0 0 24 24"><path d="M4 8h13l-3.5-3.5M20 16H7l3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-sprint" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.4-5.7"/><path d="M20 4.5v4h-4"/><path d="M12 8v4l2.5 2"/></g></symbol>
+  <symbol id="i-funnel" viewBox="0 0 24 24"><path d="M4 5h16l-6 7.5V19l-4 1.5v-8L4 5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></g></symbol>
+  <symbol id="wave" viewBox="0 0 1440 48" preserveAspectRatio="none"><path fill="currentColor" d="M0 28C180 8 360 4 540 18s360 30 540 22 270-28 360-26V48H0z"/></symbol>
+</svg>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="HyzerFlow Digital Consulting, home">
+      <svg width="36" height="36" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#1F4A2C"/><circle cx="16" cy="16" r="8.5" fill="none" stroke="#F6F0E1" stroke-width="2"/></svg>
+      <span><span class="brand-name">HyzerFlow</span><span class="brand-sub">Digital Consulting</span></span>
+    </a>
+    <nav class="links" aria-label="Main">
+      <a href="#services">Services</a><a href="#engagements">Engagements</a><a href="#results">Results</a><a href="#clients">Clients</a><a href="#faq">FAQ</a><a href="#contact">Contact</a>
+    </nav>
+    <a class="btn btn-primary" href="#contact">Let's talk</a>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero bg-cream">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow">Fractional marketing operations</span>
+      <h1>Marketing Cloud and campaign ops, delivered on a <em>smooth</em> line.</h1>
+      <p class="lead">HyzerFlow plugs into your marketing team to build journeys, code email, run campaign QA and keep delivery on schedule, without the cost of a full-time hire.</p>
+      <div class="cta">
+        <a class="btn btn-primary" href="#contact">Book a call <span class="arr" aria-hidden="true">&rarr;</span></a>
+        <a class="btn btn-secondary" href="#engagements">See engagements</a>
+      </div>
+    </div>
+
+    <div class="flight">
+      <!-- Signature motif: the flight line (anhyzer to hyzer S-curve) -->
+      <svg class="line" viewBox="0 0 440 260" aria-hidden="true">
+        <path class="fl-path" pathLength="1" d="M20 220 C 90 230, 120 150, 190 130 S 330 40, 420 70" fill="none" stroke="#22678A" stroke-width="1.5" stroke-linecap="round"/>
+        <g fill="#FBF8F0" stroke="#7A9A6A" stroke-width="1.5">
+          <circle cx="20" cy="220" r="9"/><circle cx="20" cy="220" r="4"/>
+          <circle cx="160" cy="141" r="9"/><circle cx="160" cy="141" r="4"/>
+          <circle cx="290" cy="74" r="9"/><circle cx="290" cy="74" r="4"/>
+          <circle cx="420" cy="70" r="9"/><circle cx="420" cy="70" r="4"/>
+        </g>
+        <text class="fl-label" x="20" y="252" text-anchor="start">Scope</text>
+        <text class="fl-label" x="160" y="174" text-anchor="middle">Build</text>
+        <text class="fl-label" x="290" y="50" text-anchor="middle">QA</text>
+        <text class="fl-label" x="420" y="104" text-anchor="end">Launch</text>
+      </svg>
+      <div class="price-card">
+        <div><div class="k">Engagements from</div><div class="v"><span class="ph">$X,XXX</span> <small>/ month</small></div></div>
+        <ul><li>Month to month</li><li>From 10 hrs a week</li><li>Start within a week</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="strip">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow">Your consultant</span>
+      <div class="who"><span class="ph">Your Name</span></div>
+      <p class="meta">Founder, HyzerFlow Digital Consulting</p>
+    </div>
+    <div>
+      <span class="eyebrow">Certifications</span>
+      <ul class="dot-list"><li><span class="ph">Certification one</span></li><li><span class="ph">Certification two</span></li></ul>
+    </div>
+    <div>
+      <span class="eyebrow">Background</span>
+      <ul class="dot-list"><li><span><span class="ph">X+ years</span> in email and marketing automation</span></li><li><span class="ph">Notable employer or industry</span></li><li><span class="ph">Agile / Scrum experience</span></li></ul>
+    </div>
+  </div>
+</div>
+
+<section id="services" class="bg-cream">
+  <div class="wrap">
+    <div class="head rv">
+      <span class="eyebrow">Services</span>
+      <h2>Everything between the brief and the inbox</h2>
+      <p>Hands-on platform work and the operational discipline that keeps campaigns shipping on time.</p>
+    </div>
+    <div class="grid g3">
+      <article class="card rv"><svg class="ico"><use href="#i-flow"/></svg><h3>Marketing Cloud development</h3><p>Journey Builder and Automation Studio builds: multi-step journeys, branching logic, triggered and scheduled sends, AMPscript personalization and SQL query activities.</p></article>
+      <article class="card rv"><svg class="ico"><use href="#i-code"/></svg><h3>Email development</h3><p>Responsive, hand-coded HTML email, reusable modular templates, dynamic content blocks and structured A/B tests.</p></article>
+      <article class="card rv"><svg class="ico"><use href="#i-qa"/></svg><h3>Campaign operations and QA</h3><p>High-volume builds and deployments with test data, cross-client rendering checks, UAT sign-off and written runbooks your team can reuse.</p></article>
+      <article class="card rv"><svg class="ico"><use href="#i-db"/></svg><h3>Data and integrations</h3><p>Data extension design, segmentation, Contact Builder relationships, Marketing Cloud Connect, REST APIs and automated file imports.</p></article>
+      <article class="card rv"><svg class="ico"><use href="#i-shield"/></svg><h3>Deliverability</h3><p>SPF, DKIM and DMARC setup, sender reputation monitoring, list hygiene and inbox placement improvements.</p></article>
+      <article class="card rv"><svg class="ico"><use href="#i-move"/></svg><h3>Platform migration</h3><p>Move templates, data and programs into Salesforce Marketing Cloud, rebuilt as a clean, standardized component library.</p></article>
+      <article class="card rv"><svg class="ico"><use href="#i-sprint"/></svg><h3>Agile delivery and project management</h3><p>Scrum facilitation, sprint planning, backlog grooming, roadmaps and release coordination across marketing, IT and compliance.</p></article>
+      <article class="card rv"><svg class="ico"><use href="#i-funnel"/></svg><h3>Lifecycle programs</h3><p>Lead nurture, onboarding and retention programs, landing pages and funnels from first touch to repeat customer.</p></article>
+      <article class="card rv"><svg class="ico"><use href="#i-grid"/></svg><h3>Other platforms</h3><p>Adobe Journey Optimizer, Salesforce CRM, HubSpot, Acoustic, Mailchimp and Constant Contact, including moves between them.</p></article>
+    </div>
+  </div>
+</section>
+
+<svg class="wave" style="background:var(--color-cream);color:var(--color-sand)" aria-hidden="true"><use href="#wave"/></svg>
+<section id="engagements" class="bg-sand">
+  <div class="wrap">
+    <div class="head rv">
+      <span class="eyebrow">Engagements</span>
+      <h2>Simple, month-to-month options</h2>
+      <p>Pick a starting point. Hours flex up or down as your workload changes.</p>
+    </div>
+    <div class="grid g3">
+      <article class="card tier rv">
+        <h3>Fractional</h3><p>Ongoing builds, operations and platform support.</p>
+        <div class="amt"><span class="ph">$X,XXX</span> <small>/ month</small></div>
+        <div class="sub">Up to 10 hours per week</div>
+        <ul>
+          <li><svg><use href="#i-check"/></svg>Journey, automation and campaign builds</li>
+          <li><svg><use href="#i-check"/></svg>Email and landing pages with full QA</li>
+          <li><svg><use href="#i-check"/></svg>Data extension and query upkeep</li>
+          <li><svg><use href="#i-check"/></svg>Weekly planning call plus direct access</li>
+        </ul>
+      </article>
+      <article class="card tier featured rv">
+        <span class="badge">Most popular</span>
+        <h3>Extended</h3><p>Bigger workloads, implementations and migrations.</p>
+        <div class="amt"><span class="ph">$X,XXX</span> <small>/ month</small></div>
+        <div class="sub">Up to 20 hours per week</div>
+        <ul>
+          <li><svg><use href="#i-check"/></svg>Everything in Fractional</li>
+          <li><svg><use href="#i-check"/></svg>Implementation, migration and integration work</li>
+          <li><svg><use href="#i-check"/></svg>Deliverability management</li>
+          <li><svg><use href="#i-check"/></svg>Scrum Master or delivery lead support</li>
+          <li><svg><use href="#i-check"/></svg>Joins your sprint and planning cadence</li>
+        </ul>
+      </article>
+      <article class="card tier rv">
+        <h3>Project</h3><p>Defined scopes and one-off builds.</p>
+        <div class="amt"><span class="ph">$XX</span> <small>/ hour</small></div>
+        <div class="sub">Minimum engagement applies</div>
+        <ul>
+          <li><svg><use href="#i-check"/></svg>Discrete builds and template work</li>
+          <li><svg><use href="#i-check"/></svg>Deliverability audits</li>
+          <li><svg><use href="#i-check"/></svg>Assessments and technical advisory</li>
+        </ul>
+      </article>
+    </div>
+    <p class="note rv">Need more than 20 hours a week? <a href="#contact">Ask about a larger engagement.</a></p>
+  </div>
+</section>
+<svg class="wave" style="background:var(--color-sand);color:var(--color-cream)" aria-hidden="true"><use href="#wave"/></svg>
+
+<section id="results" class="bg-cream">
+  <div class="wrap">
+    <div class="head rv">
+      <span class="eyebrow">Results</span>
+      <h2>Proof in the numbers</h2>
+      <p>Outcomes from past email, operations and delivery work.</p>
+    </div>
+    <div class="stats rv">
+      <div class="stat"><b><span class="ph">00%</span></b><span>Describe a result, e.g. on-time campaign delivery</span></div>
+      <div class="stat"><b><span class="ph">000+</span></b><span>Describe a result, e.g. templates rebuilt</span></div>
+      <div class="stat"><b><span class="ph">00%</span></b><span>Describe a result, e.g. faster build time</span></div>
+      <div class="stat"><b><span class="ph">00%</span></b><span>Describe a result, e.g. inbox placement lift</span></div>
+    </div>
+  </div>
+</section>
+
+<svg class="wave" style="background:var(--color-cream);color:var(--color-forest)" aria-hidden="true"><use href="#wave"/></svg>
+<section id="clients" class="bg-forest">
+  <div class="wrap">
+    <div class="head rv">
+      <span class="eyebrow">Clients</span>
+      <h2>What clients say</h2>
+    </div>
+    <div class="grid g3">
+      <figure class="card quote rv"><blockquote><span class="ph">Paste a real quote from a client or colleague here.</span></blockquote><figcaption><b><span class="ph">Name</span></b><span class="ph">Title, Company</span></figcaption></figure>
+      <figure class="card quote rv"><blockquote><span class="ph">Paste a real quote from a client or colleague here.</span></blockquote><figcaption><b><span class="ph">Name</span></b><span class="ph">Title, Company</span></figcaption></figure>
+      <figure class="card quote rv"><blockquote><span class="ph">Paste a real quote from a client or colleague here.</span></blockquote><figcaption><b><span class="ph">Name</span></b><span class="ph">Title, Company</span></figcaption></figure>
+    </div>
+  </div>
+</section>
+<svg class="wave" style="background:var(--color-forest);color:var(--color-cream)" aria-hidden="true"><use href="#wave"/></svg>
+
+<section id="faq" class="bg-cream">
+  <div class="wrap">
+    <div class="head rv"><span class="eyebrow">FAQ</span><h2>Common questions</h2></div>
+    <div class="faq rv">
+      <details><summary>How does pricing work?</summary><p>Engagements are month to month: <span class="ph">$X,XXX</span> for up to 10 hours a week or <span class="ph">$X,XXX</span> for up to 20. Defined projects are billed at <span class="ph">$XX</span> per hour.</p></details>
+      <details><summary>How quickly can you start?</summary><p>Usually within a week of agreeing on scope.</p></details>
+      <details><summary>We're not on Salesforce Marketing Cloud. Can you still help?</summary><p>Yes. HyzerFlow also works in Adobe Journey Optimizer, Salesforce CRM, HubSpot, Acoustic, Mailchimp and Constant Contact, and can help you migrate between platforms.</p></details>
+      <details><summary>Will the work be documented?</summary><p>Always. Every engagement includes runbooks, naming conventions and build specs, so your team is never dependent on one person.</p></details>
+      <details><summary>Can you fit into our existing process?</summary><p>Yes. HyzerFlow works inside your sprint cadence, ticketing system and approval workflow, including regulated industries.</p></details>
+      <details><summary>Do you partner with agencies?</summary><p>Yes, including white-label work under your agency's name.</p></details>
+      <details><summary>Where are you based?</summary><p><span class="ph">Your city or region, and time zone.</span></p></details>
+    </div>
+  </div>
+</section>
+
+<svg class="wave" style="background:var(--color-cream);color:var(--color-sand)" aria-hidden="true"><use href="#wave"/></svg>
+<section id="contact" class="bg-sand">
+  <div class="wrap">
+    <div class="head rv"><span class="eyebrow">Contact</span><h2>Start a conversation</h2><p>Tell me about the project. Every message gets a personal reply.</p></div>
+    <div class="contact">
+      <div class="callout rv">
+        <h3>How this works</h3>
+        <p>Share your platform, scope and timeline. You'll get a reply, usually with a few questions, and we'll agree on the right engagement together.</p>
+        <ul>
+          <li><span>Email</span><a class="ph" href="mailto:you@example.com">you@example.com</a></li>
+          <li><span>LinkedIn</span><a class="ph" href="https://www.linkedin.com/in/your-profile">linkedin.com/in/your-profile</a></li>
+        </ul>
+      </div>
+      <!-- Form: works out of the box by opening the visitor's email app.
+           To receive submissions directly, create a free form at formspree.io and put its ID in data-formspree below (e.g. "xyzabcd"). -->
+      <form id="contact-form" class="rv" data-email="you@example.com" data-formspree="" novalidate>
+        <div class="row">
+          <label>Name<input name="name" required autocomplete="name"></label>
+          <label>Email<input name="email" type="email" required autocomplete="email"></label>
+        </div>
+        <label>Company <span class="opt">(optional)</span><input name="company" autocomplete="organization"></label>
+        <label>Scope of work<textarea name="message" required aria-describedby="scope-help"></textarea><span class="help" id="scope-help">Your platform, what you need built or fixed, and your timeline.</span></label>
+        <label class="hp" aria-hidden="true">Leave this empty<input name="_gotcha" tabindex="-1" autocomplete="off"></label>
+        <button class="btn btn-primary" type="submit">Send message <span class="arr" aria-hidden="true">&rarr;</span></button>
+        <p class="status" role="status" aria-live="polite"></p>
+        <p class="help">Your email is used only to reply to your inquiry.</p>
+      </form>
+    </div>
+  </div>
+</section>
+<svg class="wave" style="background:var(--color-sand);color:var(--color-cream)" aria-hidden="true"><use href="#wave"/></svg>
+
+<section class="final bg-cream">
+  <div class="wrap rv">
+    <span class="eyebrow">Ready when you are</span>
+    <h2>Fractional marketing operations, without the full-time hire</h2>
+    <p>Month-to-month engagements from <span class="ph">$X,XXX</span>.</p>
+    <a class="btn btn-primary" href="#contact">Start a project <span class="arr" aria-hidden="true">&rarr;</span></a>
+  </div>
+  <!-- Signature motif: low-contrast evergreen tree line -->
+  <svg class="treeline" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" d="M0 90V70l30-22 14 10 26-40 24 34 18-14 28 30 22-18 30-36 26 28 20-12 34 38 22-20 30-30 26 26 18-10 30 32 24-24 28-40 30 36 18-12 26 28 30-26 22-32 26 30 20-14 30 34 24-22 26-36 30 34 22-12 28 28 26-24 30-34 24 30 20-10 28 30 26-28 24-38 30 36 22-16 26 28 28-22 30-30 24 28 20-12 30 34 24-26 26-34 30 32 18-10 28 30 26-24 32-36 24 34 20-14 30 30 V90z"/></svg>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div><span class="brand-name">HyzerFlow</span><div style="margin-top:6px">&copy; <span id="yr">2026</span> HyzerFlow Digital Consulting</div></div>
+    <nav aria-label="Footer"><a href="#contact">Contact</a><a href="#top">Back to top</a></nav>
+  </div>
+</footer>
+
+<script>
+document.getElementById('yr').textContent = new Date().getFullYear();
+
+// nav: blurred background + hairline once the page scrolls
+const nav = document.getElementById('nav');
+const onScroll = () => nav.classList.toggle('scrolled', scrollY > 8);
+addEventListener('scroll', onScroll, {passive: true}); onScroll();
+
+// nav: underline the section in view
+const navLinks = [...document.querySelectorAll('.links a')];
+const spy = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting) navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + e.target.id));
+}), {rootMargin: '-45% 0px -50% 0px'});
+navLinks.forEach(a => { const s = document.querySelector(a.getAttribute('href')); if (s) spy.observe(s); });
+
+// reveal on scroll
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold: .12});
+document.querySelectorAll('.rv').forEach(el => io.observe(el));
+
+// contact form: Formspree if configured, otherwise open the visitor's email app
+const form = document.getElementById('contact-form');
+const status = form.querySelector('.status');
+const say = (msg, kind) => { status.textContent = msg; status.className = 'status ' + (kind || ''); };
+form.addEventListener('submit', async (ev) => {
+  ev.preventDefault();
+  if (!form.checkValidity()) { say('Please fill in your name, a valid email and the scope of work.', 'err'); form.reportValidity(); return; }
+  const d = new FormData(form);
+  if (d.get('_gotcha')) return;
+  const id = form.dataset.formspree.trim();
+  if (id) {
+    say('Sending...');
+    try {
+      const r = await fetch('https://formspree.io/f/' + encodeURIComponent(id), {method: 'POST', body: d, headers: {Accept: 'application/json'}});
+      if (!r.ok) throw new Error();
+      form.reset(); say('Thanks! Your message was sent. Expect a reply soon.', 'ok');
+    } catch { say('Something went wrong. Please email ' + form.dataset.email + ' directly.', 'err'); }
+  } else {
+    const body = `Name: ${d.get('name')}\nEmail: ${d.get('email')}\nCompany: ${d.get('company') || '-'}\n\n${d.get('message')}`;
+    location.href = `mailto:${form.dataset.email}?subject=${encodeURIComponent('Project inquiry from ' + d.get('name'))}&body=${encodeURIComponent(body)}`;
+    say('Opening your email app...', 'ok');
+  }
+});
+</script>
+</body>
+</html>

@@ -222,6 +222,18 @@ section { padding: var(--space-9) 0; position: relative; }
 .quote figcaption { font-size: .875rem; color: var(--text-muted); }
 .quote figcaption b { display: block; font-size: 1rem; color: var(--text); font-weight: 600; }
 
+/* ===== Credentials (the one forest band) ===== */
+.bg-forest .head p { color: var(--color-cream); }
+.cred-card { background: var(--surface); border: var(--border); border-radius: var(--radius-md); padding: var(--space-6); box-shadow: var(--shadow-md); color: var(--text); }
+.cred-kicker { display: block; font-size: .875rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--color-river); margin-bottom: var(--space-2); }
+.cred-list { display: grid; grid-template-columns: 1fr 1fr; column-gap: var(--space-7); }
+.cred-list li { display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-4); padding: var(--space-4) 0; border-bottom: var(--border); }
+.cred-name { font-family: var(--font-display); font-variation-settings: "SOFT" 100, "WONK" 0; font-size: 1.1875rem; font-weight: 550; color: var(--color-pine); line-height: 1.3; }
+.cred-list time { flex: none; font-size: .875rem; color: var(--text-muted); }
+.cred-foot { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4); margin-top: var(--space-6); }
+.see-all { display: inline-block; margin-top: var(--space-3); font-size: .9375rem; }
+@media (max-width: 767px) { .cred-list { grid-template-columns: 1fr; } .cred-list li { flex-direction: column; gap: 0; } }
+
 /* ===== FAQ ===== */
 .faq { max-width: var(--container-narrow); border-top: var(--border); }
 details { border-bottom: var(--border); }
@@ -302,7 +314,7 @@ form .btn { justify-self: start; }
       <span><span class="brand-name">HyzerFlow</span><span class="brand-sub">Digital Consulting</span></span>
     </a>
     <nav class="links" aria-label="Main">
-      <a href="#services">Services</a><a href="#engagements">Engagements</a><a href="#results">Results</a><a href="#clients">Clients</a><a href="#faq">FAQ</a><a href="#contact">Contact</a>
+      <a href="#services">Services</a><a href="#engagements">Engagements</a><a href="#credentials">Credentials</a><a href="#faq">FAQ</a><a href="#contact">Contact</a>
     </nav>
     <a class="btn btn-primary" href="#contact">Let's talk</a>
   </div>
@@ -327,17 +339,17 @@ form .btn { justify-self: start; }
         <path class="fl-path" pathLength="1" d="M20 220 C 90 230, 120 150, 190 130 S 330 40, 420 70" fill="none" stroke="#22678A" stroke-width="1.5" stroke-linecap="round"/>
         <g fill="#FBF8F0" stroke="#7A9A6A" stroke-width="1.5">
           <circle cx="20" cy="220" r="9"/><circle cx="20" cy="220" r="4"/>
-          <circle cx="160" cy="141" r="9"/><circle cx="160" cy="141" r="4"/>
-          <circle cx="290" cy="74" r="9"/><circle cx="290" cy="74" r="4"/>
+          <circle cx="160" cy="143" r="9"/><circle cx="160" cy="143" r="4"/>
+          <circle cx="290" cy="84.6" r="9"/><circle cx="290" cy="84.6" r="4"/>
           <circle cx="420" cy="70" r="9"/><circle cx="420" cy="70" r="4"/>
         </g>
         <text class="fl-label" x="20" y="252" text-anchor="start">Scope</text>
-        <text class="fl-label" x="160" y="174" text-anchor="middle">Build</text>
-        <text class="fl-label" x="290" y="50" text-anchor="middle">QA</text>
+        <text class="fl-label" x="160" y="176" text-anchor="middle">Build</text>
+        <text class="fl-label" x="290" y="62" text-anchor="middle">QA</text>
         <text class="fl-label" x="420" y="104" text-anchor="end">Launch</text>
       </svg>
       <div class="price-card">
-        <div><div class="k">Engagements from</div><div class="v"><span class="ph">$X,XXX</span> <small>/ month</small></div></div>
+        <div><div class="k">Engagements from</div><div class="v">$3,500 <small>/ month</small></div></div>
         <ul><li>Month to month</li><li>From 10 hrs a week</li><li>Start within a week</li></ul>
       </div>
     </div>
@@ -348,16 +360,17 @@ form .btn { justify-self: start; }
   <div class="wrap">
     <div>
       <span class="eyebrow">Your consultant</span>
-      <div class="who"><span class="ph">Your Name</span></div>
+      <div class="who">Bryan Lee</div>
       <p class="meta">Founder, HyzerFlow Digital Consulting</p>
     </div>
     <div>
       <span class="eyebrow">Certifications</span>
-      <ul class="dot-list"><li><span class="ph">Certification one</span></li><li><span class="ph">Certification two</span></li></ul>
+      <ul class="dot-list"><li>Marketing Cloud Engagement Consultant</li><li>Marketing Cloud Engagement Developer</li><li>Data 360 Consultant</li></ul>
+      <a class="text-link see-all" href="#credentials">See all 7 Salesforce certifications <span class="arr" aria-hidden="true">&rarr;</span></a>
     </div>
     <div>
       <span class="eyebrow">Background</span>
-      <ul class="dot-list"><li><span><span class="ph">X+ years</span> in email and marketing automation</span></li><li><span class="ph">Notable employer or industry</span></li><li><span class="ph">Agile / Scrum experience</span></li></ul>
+      <ul class="dot-list"><li>9+ years in email and marketing automation</li><li>Higher ed, healthcare, public sector and talent solutions</li><li>Certified Scrum Master</li></ul>
     </div>
   </div>
 </div>
@@ -394,7 +407,7 @@ form .btn { justify-self: start; }
     <div class="grid g3">
       <article class="card tier rv">
         <h3>Fractional</h3><p>Ongoing builds, operations and platform support.</p>
-        <div class="amt"><span class="ph">$X,XXX</span> <small>/ month</small></div>
+        <div class="amt">$3,500 <small>/ month</small></div>
         <div class="sub">Up to 10 hours per week</div>
         <ul>
           <li><svg><use href="#i-check"/></svg>Journey, automation and campaign builds</li>
@@ -406,7 +419,7 @@ form .btn { justify-self: start; }
       <article class="card tier featured rv">
         <span class="badge">Most popular</span>
         <h3>Extended</h3><p>Bigger workloads, implementations and migrations.</p>
-        <div class="amt"><span class="ph">$X,XXX</span> <small>/ month</small></div>
+        <div class="amt">$6,500 <small>/ month</small></div>
         <div class="sub">Up to 20 hours per week</div>
         <ul>
           <li><svg><use href="#i-check"/></svg>Everything in Fractional</li>
@@ -418,7 +431,7 @@ form .btn { justify-self: start; }
       </article>
       <article class="card tier rv">
         <h3>Project</h3><p>Defined scopes and one-off builds.</p>
-        <div class="amt"><span class="ph">$XX</span> <small>/ hour</small></div>
+        <div class="amt">$98 <small>/ hour</small></div>
         <div class="sub">Minimum engagement applies</div>
         <ul>
           <li><svg><use href="#i-check"/></svg>Discrete builds and template work</li>
@@ -430,8 +443,35 @@ form .btn { justify-self: start; }
     <p class="note rv">Need more than 20 hours a week? <a href="#contact">Ask about a larger engagement.</a></p>
   </div>
 </section>
-<svg class="wave" style="background:var(--color-sand);color:var(--color-cream)" aria-hidden="true"><use href="#wave"/></svg>
+<svg class="wave" style="background:var(--color-sand);color:var(--color-forest)" aria-hidden="true"><use href="#wave"/></svg>
+<section id="credentials" class="bg-forest">
+  <div class="wrap">
+    <div class="head rv">
+      <span class="eyebrow">Credentials</span>
+      <h2>Seven Salesforce certifications</h2>
+      <p>Earned from 2019 to 2024 across Marketing Cloud Engagement, Data 360 and the Salesforce Platform, and verifiable directly with Salesforce.</p>
+    </div>
+    <div class="cred-card rv">
+      <span class="cred-kicker">Salesforce Certified</span>
+      <ul class="cred-list">
+          <li><span class="cred-name">Data 360 Consultant</span><time datetime="2024-05-17">May 17, 2024</time></li>
+          <li><span class="cred-name">Marketing Cloud Engagement Foundations</span><time datetime="2024-03-15">March 15, 2024</time></li>
+          <li><span class="cred-name">Marketing Cloud Engagement Developer</span><time datetime="2022-12-23">December 23, 2022</time></li>
+          <li><span class="cred-name">Marketing Cloud Engagement Consultant</span><time datetime="2022-11-04">November 4, 2022</time></li>
+          <li><span class="cred-name">Marketing Cloud Engagement Administrator</span><time datetime="2021-07-09">July 9, 2021</time></li>
+          <li><span class="cred-name">Platform Administrator</span><time datetime="2020-03-06">March 6, 2020</time></li>
+          <li><span class="cred-name">Marketing Cloud Engagement Specialist</span><time datetime="2019-02-08">February 8, 2019</time></li>
+      </ul>
+      <div class="cred-foot">
+        <a class="btn btn-secondary" href="https://trailhead.salesforce.com/en/credentials/certification-detail-print/?searchString=pwJArNI6eH/EGH08eN9uqRyScjNbuaSf13IRrrhhF/9qinMavlyYnBU6MDOST5c+" target="_blank" rel="noopener">Verify on Trailhead <span class="arr" aria-hidden="true">&#8599;</span></a>
+        <span class="help">Opens Salesforce's official credential record in a new tab.</span>
+      </div>
+    </div>
+  </div>
+</section>
+<svg class="wave" style="background:var(--color-forest);color:var(--color-cream)" aria-hidden="true"><use href="#wave"/></svg>
 
+<!-- HIDDEN FOR NOW: Results section. To show it again, move it out of this comment, fill in real numbers and add its wave dividers back.
 <section id="results" class="bg-cream">
   <div class="wrap">
     <div class="head rv">
@@ -447,8 +487,8 @@ form .btn { justify-self: start; }
     </div>
   </div>
 </section>
-
-<svg class="wave" style="background:var(--color-cream);color:var(--color-forest)" aria-hidden="true"><use href="#wave"/></svg>
+-->
+<!-- HIDDEN FOR NOW: Client quotes section. To show it again, move it out of this comment and paste in real quotes.
 <section id="clients" class="bg-forest">
   <div class="wrap">
     <div class="head rv">
@@ -462,19 +502,19 @@ form .btn { justify-self: start; }
     </div>
   </div>
 </section>
-<svg class="wave" style="background:var(--color-forest);color:var(--color-cream)" aria-hidden="true"><use href="#wave"/></svg>
+-->
 
 <section id="faq" class="bg-cream">
   <div class="wrap">
     <div class="head rv"><span class="eyebrow">FAQ</span><h2>Common questions</h2></div>
     <div class="faq rv">
-      <details><summary>How does pricing work?</summary><p>Engagements are month to month: <span class="ph">$X,XXX</span> for up to 10 hours a week or <span class="ph">$X,XXX</span> for up to 20. Defined projects are billed at <span class="ph">$XX</span> per hour.</p></details>
+      <details><summary>How does pricing work?</summary><p>Engagements are month to month: $3,500 for up to 10 hours a week or $6,500 for up to 20. Defined projects are billed at $98 per hour.</p></details>
       <details><summary>How quickly can you start?</summary><p>Usually within a week of agreeing on scope.</p></details>
       <details><summary>We're not on Salesforce Marketing Cloud. Can you still help?</summary><p>Yes. HyzerFlow also works in Adobe Journey Optimizer, Salesforce CRM, HubSpot, Acoustic, Mailchimp and Constant Contact, and can help you migrate between platforms.</p></details>
       <details><summary>Will the work be documented?</summary><p>Always. Every engagement includes runbooks, naming conventions and build specs, so your team is never dependent on one person.</p></details>
-      <details><summary>Can you fit into our existing process?</summary><p>Yes. HyzerFlow works inside your sprint cadence, ticketing system and approval workflow, including regulated industries.</p></details>
+      <details><summary>Can you fit into our existing process?</summary><p>Yes. As a Certified Scrum Master, I work inside your sprint cadence, ticketing system and approval workflow, including regulated industries.</p></details>
       <details><summary>Do you partner with agencies?</summary><p>Yes, including white-label work under your agency's name.</p></details>
-      <details><summary>Where are you based?</summary><p><span class="ph">Your city or region, and time zone.</span></p></details>
+      <details><summary>Where are you based?</summary><p>The Baltimore metropolitan area, working Eastern Time (ET: UTC&minus;5, or UTC&minus;4 during daylight saving time).</p></details>
     </div>
   </div>
 </section>
@@ -488,13 +528,14 @@ form .btn { justify-self: start; }
         <h3>How this works</h3>
         <p>Share your platform, scope and timeline. You'll get a reply, usually with a few questions, and we'll agree on the right engagement together.</p>
         <ul>
-          <li><span>Email</span><a class="ph" href="mailto:you@example.com">you@example.com</a></li>
-          <li><span>LinkedIn</span><a class="ph" href="https://www.linkedin.com/in/your-profile">linkedin.com/in/your-profile</a></li>
+          <li><span>Email</span><a href="mailto:bryan.lee.tech@outlook.com">bryan.lee.tech@outlook.com</a></li>
+          <li><span>LinkedIn</span><a href="https://www.linkedin.com/in/bryanleetech/" target="_blank" rel="noopener">linkedin.com/in/bryanleetech</a></li>
+          <li><span>Based in</span><span>Baltimore area &middot; Eastern Time</span></li>
         </ul>
       </div>
       <!-- Form: works out of the box by opening the visitor's email app.
            To receive submissions directly, create a free form at formspree.io and put its ID in data-formspree below (e.g. "xyzabcd"). -->
-      <form id="contact-form" class="rv" data-email="you@example.com" data-formspree="" novalidate>
+      <form id="contact-form" class="rv" data-email="bryan.lee.tech@outlook.com" data-formspree="" novalidate>
         <div class="row">
           <label>Name<input name="name" required autocomplete="name"></label>
           <label>Email<input name="email" type="email" required autocomplete="email"></label>
@@ -515,7 +556,7 @@ form .btn { justify-self: start; }
   <div class="wrap rv">
     <span class="eyebrow">Ready when you are</span>
     <h2>Fractional marketing operations, without the full-time hire</h2>
-    <p>Month-to-month engagements from <span class="ph">$X,XXX</span>.</p>
+    <p>Month-to-month engagements from $3,500.</p>
     <a class="btn btn-primary" href="#contact">Start a project <span class="arr" aria-hidden="true">&rarr;</span></a>
   </div>
   <!-- Signature motif: low-contrast evergreen tree line -->
@@ -526,7 +567,7 @@ form .btn { justify-self: start; }
 <footer class="foot">
   <div class="wrap">
     <div><span class="brand-name">HyzerFlow</span><div style="margin-top:6px">&copy; <span id="yr">2026</span> HyzerFlow Digital Consulting</div></div>
-    <nav aria-label="Footer"><a href="#contact">Contact</a><a href="#top">Back to top</a></nav>
+    <nav aria-label="Footer"><a href="#contact">Contact</a><a href="https://www.linkedin.com/in/bryanleetech/" target="_blank" rel="noopener">LinkedIn</a><a href="#top">Back to top</a></nav>
   </div>
 </footer>
 

@@ -166,11 +166,18 @@ section { padding: var(--space-9) 0; position: relative; }
 .price-card .v { font-family: var(--font-display); font-variation-settings: "SOFT" 100, "WONK" 0; font-size: 2rem; font-weight: 600; color: var(--heading); line-height: 1.15; }
 .price-card .v small { font-family: var(--font-body); font-size: 1rem; font-weight: 400; color: var(--text-muted); }
 .price-card ul { font-size: .875rem; color: var(--text-muted); text-align: right; line-height: 1.6; }
+.price-card .v, .price-card li { white-space: nowrap; }
+@media (max-width: 639px) {
+  .price-card { flex-direction: column; align-items: flex-start; gap: var(--space-3); }
+  .price-card ul { text-align: left; }
+}
 @media (max-width: 1023px) { .hero .wrap { grid-template-columns: 1fr; } .flight { max-width: 560px; } }
 
 /* ===== Credentials strip ===== */
 .strip { background: var(--surface); border-block: var(--border); }
 .strip .wrap { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-6); padding-block: var(--space-7); }
+.person { display: flex; align-items: center; gap: var(--space-5); }
+.headshot { flex: none; width: 104px; height: 104px; border-radius: 50%; object-fit: cover; border: 3px solid var(--color-cream-light); box-shadow: 0 0 0 1px var(--color-line), var(--shadow-md); }
 .strip .who { font-family: var(--font-display); font-variation-settings: "SOFT" 100, "WONK" 0; font-size: 1.5rem; font-weight: 600; color: var(--heading); line-height: 1.25; }
 .strip .meta { font-size: .875rem; color: var(--text-muted); margin-top: var(--space-1); }
 .strip ul { display: grid; gap: var(--space-2); }
@@ -203,7 +210,6 @@ section { padding: var(--space-9) 0; position: relative; }
 .tier ul { display: grid; gap: var(--space-3); }
 .tier li { display: flex; gap: var(--space-3); }
 .tier li svg { flex: none; width: 20px; height: 20px; color: var(--color-pine); margin-top: 4px; }
-.note { margin: var(--space-7) auto 0; text-align: center; color: var(--text-muted); }
 
 /* ===== Results ===== */
 .stats { display: grid; grid-template-columns: repeat(4, 1fr); border-top: var(--border); }
@@ -363,8 +369,13 @@ form .btn { justify-self: start; }
   <div class="wrap">
     <div>
       <span class="eyebrow">Your consultant</span>
-      <div class="who">Bryan Lee</div>
-      <p class="meta">Founder, HyzerFlow Digital Consulting</p>
+      <div class="person">
+        <img class="headshot" src="bryan-headshot-2026.jpeg" alt="Bryan Lee, founder of HyzerFlow Digital Consulting" width="104" height="104" loading="eager" decoding="async">
+        <div>
+          <div class="who">Bryan Lee</div>
+          <p class="meta">Founder, HyzerFlow Digital Consulting</p>
+        </div>
+      </div>
     </div>
     <div>
       <span class="eyebrow">Certifications</span>
@@ -440,7 +451,6 @@ form .btn { justify-self: start; }
         </ul>
       </article>
     </div>
-    <p class="note rv">Need more than 20 hours a week? <a href="#contact">Ask about a larger engagement.</a></p>
   </div>
 </section>
 <svg class="wave" style="background:var(--color-sand);color:var(--color-forest)" aria-hidden="true"><use href="#wave"/></svg>

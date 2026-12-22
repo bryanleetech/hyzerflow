@@ -132,6 +132,10 @@ ul { list-style: none; }
 .brand:hover { color: var(--color-forest); }
 .brand-name { font-family: var(--font-display); font-variation-settings: "SOFT" 100, "WONK" 0; font-size: 1.375rem; font-weight: 650; letter-spacing: -0.01em; line-height: 1; }
 .brand-sub { display: block; font-family: var(--font-body); font-size: .75rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--text-muted); margin-top: 3px; }
+.nav .btn, .brand-sub { white-space: nowrap; }
+@media (max-width: 419px) { .nav .wrap { gap: var(--space-3); } .nav .btn { padding-left: var(--space-4); padding-right: var(--space-4); } .brand { gap: var(--space-2); } .brand-name { font-size: 1.2rem; } .brand-sub { font-size: .625rem; letter-spacing: .1em; } }
+@media (max-width: 379px) { .brand-sub { display: none; } .brand-name { font-size: 1.3rem; } }
+@media (max-width: 359px) { .brand-name { font-size: 1.2rem; } .nav .btn { padding-left: var(--space-3); padding-right: var(--space-3); font-size: .875rem; } }
 .links { display: flex; gap: var(--space-5); }
 .links a { color: var(--text); font-weight: 500; font-size: 1rem; text-decoration: none; padding-bottom: 6px; border-bottom: 2px solid transparent; }
 .links a:hover { color: var(--color-river); }
@@ -411,7 +415,7 @@ form .btn { justify-self: start; }
     <nav class="links" aria-label="Main">
       <a href="#services">Services</a><a href="#engagements">Engagements</a><a href="#credentials">Credentials</a><a href="#faq">FAQ</a><a href="#contact">Contact</a>
     </nav>
-    <a class="btn btn-primary" href="#contact">Let's talk</a>
+    <a class="btn btn-primary" href="#contact">Let's Connect</a>
   </div>
 </header>
 
@@ -651,7 +655,7 @@ form .btn { justify-self: start; }
 <svg class="wave" style="background:var(--color-cream);color:var(--color-sand)" aria-hidden="true"><use href="#wave"/></svg>
 <section id="contact" class="bg-sand">
   <div class="wrap">
-    <div class="head rv"><span class="eyebrow">Contact</span><h2>Start a conversation</h2><p>Tell me about the project. Every message gets a personal reply.</p></div>
+    <div class="head rv"><span class="eyebrow">Contact</span><h2>You're on the box</h2><p>Tell me about the project. Every message gets a personal reply.</p></div>
     <div class="contact">
       <div class="callout rv">
         <h3>How this works</h3>
@@ -674,7 +678,7 @@ form .btn { justify-self: start; }
         <label>Company <span class="opt">(optional)</span><input name="company" autocomplete="organization"></label>
         <label>Scope of work<textarea name="message" required aria-describedby="scope-help"></textarea><span class="help" id="scope-help">Your platform, what you need built or fixed, and your timeline.</span></label>
         <label class="hp" aria-hidden="true">Leave this empty<input name="_gotcha" tabindex="-1" autocomplete="off"></label>
-        <button class="btn btn-primary" type="submit">Send message <span class="arr" aria-hidden="true">&rarr;</span></button>
+        <button class="btn btn-primary" type="submit">Send it <span class="arr" aria-hidden="true">&rarr;</span></button>
         <p class="status" role="status" aria-live="polite"></p>
         <p class="help">Your email is used only to reply to your inquiry.</p>
       </form>
@@ -685,10 +689,10 @@ form .btn { justify-self: start; }
 
 <section class="final bg-cream">
   <div class="wrap rv">
-    <span class="eyebrow">Ready when you are</span>
-    <h2>Fractional marketing operations, without the full-time hire</h2>
-    <p>Month-to-month engagements from $3,500.</p>
-    <a class="btn btn-primary" href="#contact">Start a project <span class="arr" aria-hidden="true">&rarr;</span></a>
+    <span class="eyebrow">No full-time hire needed</span>
+    <h2>Ready to hit the chains?</h2>
+    <p>Fractional marketing operations, month to month, from $3,500.</p>
+    <a class="btn btn-primary" href="#contact">Start your round <span class="arr" aria-hidden="true">&rarr;</span></a>
   </div>
   <!-- Signature motif: mountains and evergreen tree line -->
   <svg class="landscape" viewBox="0 0 1440 160" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
